@@ -19,10 +19,10 @@
 ;;
 ;; They all accept either a font-spec, font string ("Input Mono-12"), or xlfd
 ;; font string. You generally only need these two:
-(setq doom-font (font-spec :family "LigaSF Mono Nerd Font" :size 18)
+(setq doom-font (font-spec :family "LigaSF Mono Nerd Font" :size 28)
       doom-symbol-fallback-font-families '("Fira Code")
       doom-emoji-fallback-font-families '("Twitter Color Emoji")
-      doom-variable-pitch-font (font-spec :family "sans" :size 20))
+      doom-variable-pitch-font (font-spec :family "sans" :size 32))
 
 (defun theme-is-dark-p ()
   (car (read-from-string
@@ -113,9 +113,8 @@
   :after tree-sitter)
 
 ;; (load! "haskell")
-(load! "idris")
+;; (load! "idris")
 (load! "ligatures")
-(load! "copilot")
 (load! "markdown")
 (load! "web")
 (load! "pdf")
@@ -187,10 +186,16 @@
 
 (setq +lsp-company-backends '(:separate company-capf))
 
-(after! flycheck
-  (map! :leader
-        (:prefix-map ("c" . "code")
-                     "x" flycheck-command-map)))
+(after! popup
+  (set-popup-rule! "^\\*LSP Diagnostics\\*$"
+    :side 'right
+    :width 0.35
+    :select t))
+
+;; (after! flycheck
+;;   (map! :leader
+;;         (:prefix-map ("c" . "code")
+;;                      "x" flycheck-command-map)))
 
 (setq mouse-wheel-progressive-speed nil)
 
@@ -201,7 +206,7 @@
 (add-hook 'magit-mode-hook #'wrap-diff)
 (add-hook 'magit-diff-mode-hook #'wrap-diff)
 
-(setq flycheck-indication-mode nil)
+;; (setq flycheck-indication-mode nil)
 
 (set-fringe-mode 4)
 
@@ -218,14 +223,27 @@
 
 (after! lsp-mode
   (lsp-register-client
-    (make-lsp-client
-     :new-connection
-     (lsp-stdio-connection (list "swipl"
-                                 "-g" "use_module(library(lsp_server))."
-                                 "-g" "lsp_server:main"
-                                 "-t" "halt"
-                                 "--" "stdio"))
-     :major-modes '(prolog-mode)
-     :priority 1
-     :multi-root t
-     :server-id 'prolog-ls)))
+   (make-lsp-client
+    :new-connection
+    (lsp-stdio-connection (list "swipl"
+                                "-g" "use_module(library(lsp_server))."
+                                "-g" "lsp_server:main"
+                                "-t" "halt"
+                                "--" "stdio"))
+    :major-modes '(prolog-mode)
+    :priority 1
+    :multi-root t
+    :server-id 'prolog-ls)))
+
+(use-package! lsp-tailwindcss :after lsp-mode)
+
+(add-to-list 'default-frame-alist '(inhibit-double-buffering . t))
+
+(global-flycheck-mode)
+
+(defun on-after-init ()
+  (unless (display-graphic-p (selected-frame))
+    (dolist (face (face-list))
+      (set-face-background face "unspecified-bg" (selected-frame)))))
+
+(add-hook 'window-setup-hook 'on-after-init)

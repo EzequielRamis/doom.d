@@ -49,7 +49,7 @@
 ;; ...Or *all* packages (NOT RECOMMENDED; will likely break things)
                                         ;(unpin! t)
 
-(package! idris2-mode :recipe (:host github :repo "idris-community/idris2-mode"))
+;;(package! idris2-mode :recipe (:host github :repo "idris-community/idris2-mode"))
 
 (package! visual-fill-column)
 
@@ -60,12 +60,9 @@
 (package! pdf-tools :type 'built-in :built-in 'prefer)
 (package! saveplace-pdf-view)
 
-(package! copilot
-  :recipe (:host github :repo "zerolfx/copilot.el" :files ("*.el" "dist")))
-
 (package! ligature :recipe (:host github :repo "mickeynp/ligature.el"))
 
-;; (package! lsp-tailwindcss :recipe (:host github :repo "merrickluo/lsp-tailwindcss"))
+(package! lsp-tailwindcss :recipe (:host github :repo "merrickluo/lsp-tailwindcss"))
 
 (package! file-info :recipe (:host github :repo "artawower/file-info.el"))
 
@@ -78,3 +75,11 @@
 (package! flymake-hledger :recipe (:host github :repo "DamienCassou/flymake-hledger"))
 
 (package! typst-ts-mode :recipe (:host nil :repo "https://git.sr.ht/~meow_king/typst-ts-mode"))
+
+(package! flycheck)
+
+(package! evil-snipe
+  :recipe (:host github
+           :repo "hlissner/evil-snipe")
+  :pin "27d313342ff5f9c7919d0a4881fbb65277a3b71f")
+
