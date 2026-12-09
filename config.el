@@ -149,7 +149,7 @@
          (run-at-time 0.1 nil #'+workspace/display)))))
 ;; NOTE End - Daemon fixes
 
-(setq vterm-clear-scrollback-when-clearing t)
+;;(setq vterm-clear-scrollback-when-clearing t)
 
 ;; (require 'pdf-continuous-scroll-mode)
 ;; (setq pdf-continuous-suppress-introduction t)
@@ -210,12 +210,12 @@
 
 (set-fringe-mode 4)
 
-(advice-add 'set-window-vscroll :after
-            (defun me/vterm-toggle-scroll (&rest _)
-              (when (eq major-mode 'vterm-mode)
-                (if (> (window-end) (buffer-size))
-                    (when vterm-copy-mode (vterm-copy-mode-done nil))
-                  (vterm-copy-mode 1)))))
+;; (advice-add 'set-window-vscroll :after
+;;             (defun me/vterm-toggle-scroll (&rest _)
+;;               (when (eq major-mode 'vterm-mode)
+;;                 (if (> (window-end) (buffer-size))
+;;                     (when vterm-copy-mode (vterm-copy-mode-done nil))
+;;                   (vterm-copy-mode 1)))))
 
 (setq TeX-command-extra-options "-shell-escape")
 
@@ -238,6 +238,9 @@
 (use-package! lsp-tailwindcss :after lsp-mode)
 
 (add-to-list 'default-frame-alist '(inhibit-double-buffering . t))
+
+(add-to-list 'initial-frame-alist '(fullscreen . maximized))
+(add-to-list 'default-frame-alist '(fullscreen . maximized))
 
 (global-flycheck-mode)
 
