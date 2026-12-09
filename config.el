@@ -247,3 +247,6 @@
       (set-face-background face "unspecified-bg" (selected-frame)))))
 
 (add-hook 'window-setup-hook 'on-after-init)
+
+(map! [remap +default/search-project] #'fff-grep)
+(map! [remap projectile-find-file] #'fff-find-file)

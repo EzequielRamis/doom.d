@@ -83,3 +83,4 @@
            :repo "hlissner/evil-snipe")
   :pin "27d313342ff5f9c7919d0a4881fbb65277a3b71f")
 
+(package! fff :recipe (:host github :repo "JonasThowsen/fff.el" :files ("emacs/ffi.el" "emacs/fff.el")))
